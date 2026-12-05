@@ -1,0 +1,484 @@
+/* =========================================================
+   Sparsham — styles
+   Edit the colours and fonts in :root to restyle the whole site.
+   ========================================================= */
+
+:root {
+  /* Dark sections (hero, closer, header, footer) */
+  --dark-bg: #141210;
+  --dark-text: #f4efe6;
+  --dark-muted: #c9c0b2;
+  --amber: #f2b33d;          /* turmeric amber: use on dark backgrounds */
+
+  /* Light sections */
+  --light-bg: #f7f3ec;
+  --light-bg-alt: #efe8dc;
+  --ink: #1f1c18;
+  --ink-muted: #4a443c;
+  --ochre: #7a4f00;          /* deeper amber for text/links on light backgrounds */
+  --line: #d8cebe;
+
+  --font-head: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --max: 72rem;
+  --narrow: 44rem;
+  --header-h: 4.5rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem); /* keeps headings clear of the sticky header */
+}
+
+body {
+  margin: 0;
+  background: var(--light-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--ochre); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.container.narrow { max-width: var(--narrow); }
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+  background: var(--amber);
+  color: var(--dark-bg);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+  border-bottom: 1px solid #2c2823;
+}
+
+.header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--dark-text);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.project-label {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--dark-muted);
+  border: 1px solid #4a443c;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-header a:focus-visible,
+.hero a:focus-visible,
+.closer a:focus-visible,
+.site-footer a:focus-visible {
+  outline-color: var(--amber);
+}
+
+.nav-list a {
+  color: var(--dark-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav-list a:hover { border-bottom-color: var(--dark-muted); }
+.nav-list a[aria-current="location"] { border-bottom-color: var(--amber); }
+
+/* Sticky header only on wider screens, so it doesn't eat space on phones */
+@media (min-width: 48rem) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+}
+
+/* ---------- Dot grid motif (decorative, CSS only) ---------- */
+.hero,
+.closer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before,
+.closer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgba(242, 179, 61, 0.55) 1.6px, transparent 1.8px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 80% 40%, #000 0%, transparent 65%);
+  mask-image: radial-gradient(ellipse at 80% 40%, #000 0%, transparent 65%);
+}
+
+/* On narrow screens, keep the dots away from the hero text */
+@media (max-width: 55.99rem) {
+  .hero::before {
+    -webkit-mask-image: radial-gradient(ellipse at 100% 100%, #000 0%, transparent 55%);
+    mask-image: radial-gradient(ellipse at 100% 100%, #000 0%, transparent 55%);
+  }
+}
+
+.closer::before {
+  -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000 0%, transparent 60%);
+  mask-image: radial-gradient(ellipse at 50% 100%, #000 0%, transparent 60%);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+  padding: clamp(3.5rem, 9vw, 7rem) 0;
+}
+
+.hero-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .hero-inner { grid-template-columns: 1.1fr 1fr; }
+}
+
+.hero h1 {
+  font-size: clamp(3.2rem, 10vw, 6rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.hero-name-note {
+  color: var(--dark-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.tagline {
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+  color: var(--amber);
+  line-height: 1.25;
+}
+
+.hero-lead {
+  color: var(--dark-muted);
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--dark-bg);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+}
+.button:hover { background: #f7c766; }
+
+/* ---------- Media placeholders ---------- */
+figure { margin: 0; }
+
+.media-placeholder {
+  aspect-ratio: 4 / 3;
+  border: 2px dashed currentColor;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.hero .media-placeholder { color: var(--dark-muted); }
+.scene .media-placeholder { color: var(--ink-muted); background: var(--light-bg-alt); }
+
+/* When you add real images, they'll fill the same space */
+.hero-media img,
+.scene-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* ---------- Light sections ---------- */
+.section {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+}
+
+.section-alt { background: var(--light-bg-alt); }
+
+.eyebrow {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 0.5rem;
+}
+
+.section .narrow p:not(.eyebrow) {
+  font-size: 1.2rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Scenes ---------- */
+.scenes {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: grid;
+  gap: 3rem;
+}
+
+.scene {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .scene { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .scene:nth-child(even) .scene-media { order: 2; }
+}
+
+.scene-place {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ochre);
+  margin-bottom: 0.35rem;
+}
+
+.scene-text p:last-child { color: var(--ink-muted); }
+
+/* ---------- Steps ---------- */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+.step {
+  background: var(--light-bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.step-number {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--ochre);
+  margin-bottom: 0.5rem;
+}
+
+.step p { margin: 0; color: var(--ink-muted); }
+
+/* ---------- Real vs fiction boxes ---------- */
+.facts {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .facts { grid-template-columns: 1.4fr 1fr; }
+}
+
+.fact-box {
+  border-radius: 14px;
+  padding: 1.5rem;
+  background: var(--light-bg);
+}
+
+.fact-real { border: 2px solid var(--ink); }
+.fact-fiction { border: 2px dashed var(--ochre); }
+
+.fact-box h3 {
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.fact-box ul { margin: 0; padding-left: 1.2rem; }
+.fact-box li { margin-bottom: 0.6rem; color: var(--ink-muted); }
+.fact-box p { margin: 0; color: var(--ink-muted); }
+
+.tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+.fact-real .tag { background: var(--ink); color: var(--light-bg); }
+.fact-fiction .tag { border: 1.5px dashed var(--ochre); color: var(--ochre); }
+
+/* ---------- Risks ---------- */
+.risks {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .risks { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 64rem) {
+  .risks { grid-template-columns: repeat(3, 1fr); }
+}
+
+.risk {
+  border-top: 3px solid var(--ochre);
+  padding-top: 1rem;
+}
+
+.risk p { color: var(--ink-muted); margin: 0; }
+
+/* ---------- Closer (dark) ---------- */
+.closer {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+  padding: clamp(4rem, 10vw, 7rem) 0;
+  text-align: center;
+}
+
+.closer p { color: var(--dark-muted); font-size: 1.15rem; }
+
+.closer .closer-line {
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  color: var(--amber);
+  margin-top: 2rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #0d0c0b;
+  color: var(--dark-muted);
+  padding: 3rem 0;
+  font-size: 0.95rem;
+}
+
+.site-footer a { color: var(--amber); }
+
+.disclaimer {
+  color: var(--dark-text);
+  font-size: 1rem;
+  max-width: 44rem;
+}
+
+.footer-heading {
+  font-size: 1rem;
+  color: var(--dark-text);
+  margin-top: 2rem;
+}
+
+.sources { padding-left: 1.2rem; }
+.sources li { margin-bottom: 0.5rem; }
+
+.credits { margin-top: 2rem; }
+
+/* ---------- Helpers ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
