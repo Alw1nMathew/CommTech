@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sparsham | Feel the layer everyone else sees</title>
-  <meta name="description" content="Sparsham is a speculative student design project set in 2045: a device that turns the augmented reality layer into spatial sound and touch for blind and low-vision people.">
+  <meta name="description" content="Sparsham is a speculative student design project set in 2045: earbuds and a wristband that turn the augmented reality layer into spatial sound and touch.">
 
   <!-- Fonts: Space Grotesk (headings) and Inter (body), free from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +24,10 @@
       <p class="project-label">Speculative student project · Set in 2045</p>
       <nav aria-label="Main">
         <ul class="nav-list">
-          <li><a href="#problem">Problem</a></li>
-          <li><a href="#feel">How it feels</a></li>
-          <li><a href="#works">How it works</a></li>
-          <li><a href="#risks">Risks</a></li>
+          <li><a href="#meet">Meet it</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#day">A day with it</a></li>
+          <li><a href="#fine-print">Fine print</a></li>
         </ul>
       </nav>
     </div>
@@ -35,204 +35,239 @@
 
   <main id="main">
 
-    <!-- ============ 1. HERO (dark) ============ -->
+    <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-text">
-          <h1 id="hero-title">Sparsham</h1>
-          <p class="hero-name-note">
-            <span lang="ml">സ്പർശം</span>, Malayalam for “touch”
-          </p>
-          <p class="tagline">Feel the layer everyone else sees.</p>
-          <p class="hero-lead">
-            Sparsham turns the augmented world into spatial sound and touch, in real time.
-            Earbuds place the world around you. A wristband lets you feel it.
-          </p>
-          <a class="button" href="#feel">See how it feels</a>
-        </div>
-        <figure class="hero-media">
-          <img src="hero.png" alt="A person in a busy 2045 street wearing slim earbuds and a wristband, as floating AR labels glow around them.">
-        </figure>
+      <img class="hero-bg" src="media/hero.png"
+           alt="A person in a busy 2045 street wearing slim earbuds and a wristband, as floating AR labels glow around them.">
+      <div class="hero-content">
+        <p class="eyebrow eyebrow-dark">Introducing</p>
+        <h1 id="hero-title">Sparsham</h1>
+        <p class="hero-name-note"><span lang="ml">സ്പർശം</span> · Malayalam for “touch”</p>
+        <p class="tagline">Feel the layer everyone else sees.</p>
+        <p class="hero-lead">The AR world, as sound and touch. In real time.</p>
+        <a class="button" href="#how">See how it works</a>
       </div>
     </section>
 
-    <!-- ============ 2. 2045 ============ -->
-    <section class="section" id="world" aria-labelledby="world-title">
+    <!-- ============ WHY (one big statement) ============ -->
+    <section class="statement" aria-labelledby="why-title">
       <div class="container narrow">
         <p class="eyebrow">2045</p>
-        <h2 id="world-title">The interface left the screen.</h2>
-        <p>
-          Directions float above pavements. Prices hover over shelves. Work happens in the air
-          between colleagues. Phones still exist, but daily life increasingly runs through the AR layer.
-        </p>
+        <h2 id="why-title">The interface left the screen. <span class="muted">Screen readers didn’t follow.</span></h2>
+        <p class="statement-sub">As daily life moves into AR, decades of access for blind and low-vision people could disappear. Sparsham brings it back.</p>
       </div>
     </section>
 
-    <!-- ============ 3. LOST ACCESS ============ -->
-    <section class="section section-alt" id="problem" aria-labelledby="problem-title">
-      <div class="container narrow">
-        <p class="eyebrow">The problem</p>
-        <h2 id="problem-title">Access, lost in translation.</h2>
-        <p>
-          Screen readers opened the flat web to blind and low-vision people. A three-dimensional
-          overlay is something they were never built to read. As life moves into the AR layer,
-          that access risks disappearing.
-        </p>
-      </div>
-    </section>
+    <!-- ============ MEET SPARSHAM (product) ============ -->
+    <section class="meet dark" id="meet" aria-labelledby="meet-title">
+      <div class="container meet-grid">
+        <div class="meet-visual">
+          <svg class="product-svg" viewBox="0 0 600 460" role="img" aria-labelledby="prod-title prod-desc">
+            <title id="prod-title">The Sparsham earbuds and wristband</title>
+            <desc id="prod-desc">Two slim earbuds above a thin wristband ringed with small haptic points. Numbered markers point to the earbuds, the haptic ring and the tap surface.</desc>
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f2b33d" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f2b33d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="320" cy="250" r="230" fill="url(#glow)"/>
 
-    <!-- ============ 4. HOW IT FEELS ============ -->
-    <section class="section" id="feel" aria-labelledby="feel-title">
-      <div class="container">
-        <p class="eyebrow">How it feels</p>
-        <h2 id="feel-title">A day with Sparsham.</h2>
+            <!-- Earbuds (angled pair, upper left) -->
+            <g transform="rotate(-12 150 120)">
+              <rect x="139" y="126" width="22" height="78" rx="11" fill="#2b2723" stroke="#5a5249" stroke-width="2"/>
+              <circle cx="150" cy="120" r="34" fill="#2b2723" stroke="#5a5249" stroke-width="2"/>
+              <circle cx="150" cy="120" r="14" fill="none" stroke="#f2b33d" stroke-width="3"/>
+            </g>
+            <g transform="rotate(14 240 100)">
+              <rect x="229" y="106" width="22" height="78" rx="11" fill="#2b2723" stroke="#5a5249" stroke-width="2"/>
+              <circle cx="240" cy="100" r="34" fill="#2b2723" stroke="#5a5249" stroke-width="2"/>
+              <circle cx="240" cy="100" r="14" fill="none" stroke="#f2b33d" stroke-width="3"/>
+            </g>
 
-        <ol class="scenes">
-          <!-- Scene 1 -->
-          <li class="scene">
-            <figure class="scene-media">
-              <img src="market.png" alt="A market stall in 2045, with AR price labels floating above baskets of produce.">
-            </figure>
-            <div class="scene-text">
-              <p class="scene-place">Market stall</p>
-              <h3>Prices you can hear.</h3>
-              <p>
-                Labels above the produce arrive as soft tones placed where they sit, and a light
-                pulse marks the item you’re reaching toward.
-              </p>
-            </div>
-          </li>
+            <!-- Wristband -->
+            <ellipse cx="340" cy="320" rx="170" ry="62" fill="none" stroke="#2b2723" stroke-width="30"/>
+            <ellipse cx="340" cy="320" rx="170" ry="62" fill="none" stroke="#5a5249" stroke-width="2"/>
+            <!-- tap surface -->
+            <rect x="302" y="364" width="76" height="30" rx="12" fill="#3a352f" stroke="#f2b33d" stroke-width="2"/>
+            <!-- haptic points -->
+            <g class="haptics" fill="#f2b33d">
+              <circle cx="170" cy="320" r="5" opacity="0.5"/>
+              <circle cx="205" cy="280" r="5" opacity="0.5"/>
+              <circle cx="272" cy="262" r="5" opacity="0.5"/>
+              <circle cx="408" cy="262" r="5" opacity="0.5"/>
+              <circle cx="475" cy="280" r="5" opacity="0.5"/>
+              <circle class="haptic-active" cx="510" cy="320" r="7"/>
+              <circle cx="205" cy="360" r="5" opacity="0.5"/>
+              <circle cx="475" cy="360" r="5" opacity="0.5"/>
+            </g>
 
-          <!-- Scene 2 -->
-          <li class="scene">
-            <figure class="scene-media">
-              <img src="workspace.png" alt="A team meeting where documents float in the air between colleagues.">
-            </figure>
-            <div class="scene-text">
-              <p class="scene-place">Shared workspace</p>
-              <h3>The meeting in the air.</h3>
-              <p>
-                Colleagues pin documents into the space between them. Each one becomes a distinct
-                sound in the room, so you can turn toward it and open it yourself.
-              </p>
-            </div>
-          </li>
+            <!-- Callout markers -->
+            <g class="callouts" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" text-anchor="middle">
+              <line x1="272" y1="84" x2="318" y2="54" stroke="#c9c0b2" stroke-width="1.5"/>
+              <circle cx="332" cy="46" r="16" fill="#f2b33d"/><text x="332" y="52" fill="#141210">1</text>
 
-          <!-- Scene 3 -->
-          <li class="scene">
-            <figure class="scene-media">
-              <img src="outage.png" alt="A city street after an AR outage, the floating overlays gone and people looking around, unsure where to go.">
-            </figure>
-            <div class="scene-text">
-              <p class="scene-place">The outage</p>
-              <h3>When the layer goes dark.</h3>
-              <p>
-                A city-wide AR failure wipes out the visual overlays. Sparsham’s onboard map keeps
-                running, and the people beside you start asking you which way the exit is.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
+              <line x1="518" y1="320" x2="548" y2="320" stroke="#c9c0b2" stroke-width="1.5"/>
+              <circle cx="566" cy="320" r="16" fill="#f2b33d"/><text x="566" y="326" fill="#141210">2</text>
 
-    <!-- ============ 5. HOW IT WORKS ============ -->
-    <section class="section section-alt" id="works" aria-labelledby="works-title">
-      <div class="container">
-        <p class="eyebrow">How it works</p>
-        <h2 id="works-title">Read. Place. Touch.</h2>
+              <line x1="340" y1="394" x2="340" y2="420" stroke="#c9c0b2" stroke-width="1.5"/>
+              <circle cx="340" cy="436" r="16" fill="#f2b33d"/><text x="340" y="442" fill="#141210">3</text>
+            </g>
+          </svg>
+        </div>
 
-        <ol class="steps">
-          <li class="step">
-            <span class="step-number" aria-hidden="true">01</span>
-            <h3>Read</h3>
-            <p>Sparsham reads the AR layer around you: signs, labels, objects and interfaces.</p>
-          </li>
-          <li class="step">
-            <span class="step-number" aria-hidden="true">02</span>
-            <h3>Place</h3>
-            <p>Through the earbuds, each element becomes a sound positioned where it sits in space.</p>
-          </li>
-          <li class="step">
-            <span class="step-number" aria-hidden="true">03</span>
-            <h3>Touch</h3>
-            <p>The wristband adds haptic cues that mark distance and direction.</p>
-          </li>
-        </ol>
-
-        <div class="facts">
-          <section class="fact-box fact-real" aria-labelledby="real-title">
-            <h3 id="real-title"><span class="tag">Real<span class="sr-only">:</span></span> The research it builds on</h3>
-            <ul>
-              <li>
-                The World Health Organization estimates that at least 2.2 billion people have a
-                near or distance vision impairment.
-              </li>
-              <li>
-                Researchers studying extended reality (XR) report that current devices don’t
-                integrate with assistive technologies such as screen readers.
-              </li>
-              <li>
-                Sensory substitution, pioneered by Paul Bach-y-Rita, converts visual information
-                into sound or touch. Devices like the vOICe (image to sound) and BrainPort
-                (image to touch on the tongue) already exist.
-              </li>
-            </ul>
-          </section>
-
-          <section class="fact-box fact-fiction" aria-labelledby="fiction-title">
-            <h3 id="fiction-title"><span class="tag">Fiction<span class="sr-only">:</span></span> The 2045 leap</h3>
-            <p>
-              Sparsham does not exist. This project imagines a future where a pervasive AR layer
-              exists and can be translated directly into sound and touch, instead of being
-              described by an AI narrator.
-            </p>
-          </section>
+        <div class="meet-text">
+          <p class="eyebrow eyebrow-dark">Meet Sparsham</p>
+          <h2 id="meet-title">Two earbuds. One wristband.</h2>
+          <ol class="callout-list">
+            <li><span class="num" aria-hidden="true">1</span><div><h3>Earbuds</h3><p>Every AR label becomes a sound, right where it sits.</p></div></li>
+            <li><span class="num" aria-hidden="true">2</span><div><h3>Haptic ring</h3><p>Your wrist points the way and pulses as you get closer.</p></div></li>
+            <li><span class="num" aria-hidden="true">3</span><div><h3>Tap surface</h3><p>Tap to hear the details. Tap again to select.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ============ 6. RISKS ============ -->
-    <section class="section" id="risks" aria-labelledby="risks-title">
+    <!-- ============ HOW IT WORKS (diagram) ============ -->
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="container">
-        <p class="eyebrow">Risks</p>
-        <h2 id="risks-title">What we have to get right.</h2>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">It hears the AR layer for you.</h2>
 
-        <ul class="risks">
-          <li class="risk">
-            <h3>Too much at once</h3>
-            <p>A busy street could become a wall of sound. Sparsham has to choose what stays quiet, and getting that wrong is exhausting.</p>
+        <figure class="diagram">
+          <svg class="how-svg" viewBox="0 0 640 400" role="img" aria-labelledby="how-svg-title how-svg-desc">
+            <title id="how-svg-title">Sparsham at a market stall, seen from above</title>
+            <desc id="how-svg-desc">A person stands in the centre wearing Sparsham. Three AR labels float around them: mangoes at 40 dirhams on the upper left, an exit sign on the upper right, and bananas at 12 dirhams on the right. Sound travels from each label to the person's earbuds from that label's direction. The mango label is the current target, and a glowing arc on the ring around the person points toward it, showing the wristband guiding their hand.</desc>
+
+            <!-- sound paths (marching dashes travel toward the listener) -->
+            <path class="flow" d="M170 104 L300 200"/>
+            <path class="flow flow-faint" d="M488 92 L344 196"/>
+            <path class="flow flow-faint" d="M520 262 L360 228"/>
+
+            <!-- label: mangoes (target) -->
+            <g class="tag tag-target">
+              <circle class="ring" cx="170" cy="100" r="34"/>
+              <circle class="ring ring-delay" cx="170" cy="100" r="34"/>
+              <rect x="66" y="78" width="208" height="44" rx="22"/>
+              <text x="170" y="106">Mangoes · 40 AED</text>
+            </g>
+
+            <!-- label: exit -->
+            <g class="tag">
+              <circle class="ring ring-slow" cx="500" cy="88" r="30"/>
+              <rect x="436" y="66" width="128" height="44" rx="22"/>
+              <text x="500" y="94">Exit →</text>
+            </g>
+
+            <!-- label: bananas -->
+            <g class="tag">
+              <circle class="ring ring-slow ring-delay" cx="540" cy="262" r="30"/>
+              <rect x="438" y="240" width="200" height="44" rx="22"/>
+              <text x="540" y="268">Bananas · 12 AED</text>
+            </g>
+
+            <!-- listener seen from above -->
+            <circle cx="320" cy="222" r="78" class="haptic-track"/>
+            <path class="haptic-arc" d="M245 202 A78 78 0 0 1 287 151"/>
+            <ellipse cx="320" cy="224" rx="58" ry="22" fill="#cfc5b5"/>
+            <circle cx="320" cy="222" r="24" fill="#1f1c18"/>
+            <circle cx="296" cy="222" r="6" fill="#f2b33d"/>
+            <circle cx="344" cy="222" r="6" fill="#f2b33d"/>
+            <path d="M313 200 L320 190 L327 200 Z" fill="#1f1c18"/>
+            <text class="you" x="320" y="328">You</text>
+          </svg>
+          <figcaption>Amber rings show where each sound comes from. The glowing arc is your wristband pointing you to the mangoes.</figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li class="step"><span class="step-number" aria-hidden="true">01</span><h3>Read</h3><p>Picks up every label in the AR layer.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">02</span><h3>Filter</h3><p>Keeps only what matters right now.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">03</span><h3>Place</h3><p>Plays each one from where it sits.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">04</span><h3>Touch</h3><p>Your wrist guides you to it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ A DAY WITH IT (scenes) ============ -->
+    <section class="section section-alt" id="day" aria-labelledby="day-title">
+      <div class="container">
+        <p class="eyebrow">A day with Sparsham</p>
+        <h2 id="day-title">Same world. Different senses.</h2>
+
+        <ul class="scenes">
+          <li class="scene">
+            <img src="media/market.png" alt="A market stall in 2045, with AR price labels floating above baskets of produce.">
+            <div class="scene-body">
+              <h3>Prices you can hear.</h3>
+              <ul class="chips">
+                <li><span class="chip-label">Hear<span class="sr-only">:</span></span> Soft chimes to your right</li>
+                <li><span class="chip-label">Feel<span class="sr-only">:</span></span> A pulse as you reach</li>
+              </ul>
+            </div>
           </li>
-          <li class="risk">
-            <h3>Who decides</h3>
-            <p>Every translation is a choice. Whoever builds Sparsham decides what gets a sound first, and what never gets one.</p>
+          <li class="scene">
+            <img src="media/workspace.png" alt="A team meeting where documents float in the air between colleagues.">
+            <div class="scene-body">
+              <h3>The meeting in the air.</h3>
+              <ul class="chips">
+                <li><span class="chip-label">Hear<span class="sr-only">:</span></span> Each document, its own tone</li>
+                <li><span class="chip-label">Feel<span class="sr-only">:</span></span> A click as you open one</li>
+              </ul>
+            </div>
           </li>
-          <li class="risk">
-            <h3>Always sensing</h3>
-            <p>To translate the world, the device has to read it constantly. That is a lot of data about where you go and what you reach for.</p>
-          </li>
-          <li class="risk">
-            <h3>Cost</h3>
-            <p>If Sparsham is expensive, it opens a new gap inside the very tool meant to close one.</p>
-          </li>
-          <li class="risk">
-            <h3>Skills that still matter</h3>
-            <p>Canes, braille and mobility training don’t stop mattering. A device that fails or runs out of battery shouldn’t leave anyone stranded.</p>
+          <li class="scene">
+            <img src="media/outage.png" alt="A city street after an AR outage, the floating overlays gone and people looking around, unsure where to go.">
+            <div class="scene-body">
+              <h3>When the layer goes dark.</h3>
+              <ul class="chips">
+                <li><span class="chip-label">Hear<span class="sr-only">:</span></span> Your own map keeps going</li>
+                <li><span class="chip-label">Feel<span class="sr-only">:</span></span> The way out, on your wrist</li>
+              </ul>
+            </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ 7. WHEN AR FAILS (dark closer) ============ -->
-    <section class="closer" aria-labelledby="closer-title">
+    <!-- ============ FEATURE STRIP ============ -->
+    <section class="features dark" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">An interface doesn’t have to be something you see.</h2>
+        <ul class="feature-list">
+          <li><span class="dot" aria-hidden="true"></span>The AR layer itself, not a summary of it.</li>
+          <li><span class="dot" aria-hidden="true"></span>Keeps working when AR fails.</li>
+          <li><span class="dot" aria-hidden="true"></span>Works with your cane, not instead of it.</li>
+          <li><span class="dot" aria-hidden="true"></span>Built blind-first. Relied on by everyone.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FINE PRINT ============ -->
+    <section class="section" id="fine-print" aria-labelledby="fine-title">
       <div class="container narrow">
-        <h2 id="closer-title">Built for blind users. Relied on by everyone.</h2>
-        <p>
-          Sparsham was designed blind-first. But when overlays glitch, overload or go dark, and when
-          smoke or darkness make screens useless, the people who never thought they needed it reach
-          for it too.
-        </p>
-        <p class="closer-line">An interface doesn’t have to be something you see.</p>
+        <p class="eyebrow">The fine print</p>
+        <h2 id="fine-title">Sparsham is fiction. The science under it is real.</h2>
+
+        <details>
+          <summary>Five things we’d have to get right</summary>
+          <ul class="risk-list">
+            <li><strong>Too much at once.</strong> A busy street could become a wall of sound.</li>
+            <li><strong>Who decides.</strong> Whoever builds it chooses what gets a sound, and what never does.</li>
+            <li><strong>Always sensing.</strong> Reading the world constantly means a lot of data about you.</li>
+            <li><strong>Cost.</strong> An expensive access tool opens a new gap.</li>
+            <li><strong>Old skills still matter.</strong> If the battery dies, the cane and braille don’t.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>The real research behind it</summary>
+          <ul class="risk-list">
+            <li>The WHO estimates at least 2.2 billion people have a near or distance vision impairment.</li>
+            <li>Researchers report that current XR devices don’t integrate with assistive tech such as screen readers.</li>
+            <li>Sensory substitution, pioneered by Paul Bach-y-Rita in 1969, turns images into touch or sound. The vOICe (sound) and BrainPort (touch on the tongue) already exist.</li>
+            <li><strong>The 2045 leap:</strong> a world where the AR layer exists and can be read directly by a device like Sparsham.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -248,22 +283,15 @@
 
       <h2 class="footer-heading">Sources</h2>
       <ul class="sources">
-        <li>
-          <a href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment">World Health Organization, “Blindness and vision impairment” fact sheet</a>
-        </li>
-        <li>
-          <a href="https://arxiv.org/abs/2412.16321">“XR for All: Understanding Developers’ Perspectives on Accessibility Integration in Extended Reality” (arXiv)</a>
-        </li>
-        <li>
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9352562/">Hamilton-Fletcher &amp; Chan, “Auditory Scene Analysis Principles Improve Image Reconstruction Abilities of Novice Vision-to-Audio Sensory Substitution Users”</a>
-        </li>
-        <li>
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4927905/">Review of sensory substitution for vision restoration and control of action (PMC)</a>
-        </li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment">World Health Organization, “Blindness and vision impairment” fact sheet</a></li>
+        <li><a href="https://arxiv.org/abs/2412.16321">“XR for All: Understanding Developers’ Perspectives on Accessibility Integration in Extended Reality” (arXiv)</a></li>
+        <li><a href="https://www.nature.com/articles/221963a0">Bach-y-Rita et al., “Vision Substitution by Tactile Image Projection,” Nature (1969)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9352562/">Hamilton-Fletcher &amp; Chan, on vision-to-audio sensory substitution with the vOICe</a></li>
+        <li><a href="https://www.accessdata.fda.gov/cdrh_docs/pdf13/DEN130039.pdf">FDA De Novo classification of the BrainPort V100 (2015)</a></li>
       </ul>
 
       <p class="credits">
-        Concept and design: Alwin Mathew, 2026. Images are AI-generated illustrations made for this project.
+        Concept and design: Alwin Mathew, 2026. Photographs are AI-generated illustrations made for this project. Product and diagram illustrations drawn in code.
       </p>
     </div>
   </footer>
